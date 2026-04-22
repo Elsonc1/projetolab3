@@ -1,0 +1,15 @@
+{
+  "id": "d6d4e96b-a364-4bc7-a3b2-6cf8d2f97bcd",
+  "name": "ProjetoLab3 - Dev",
+  "values": [
+    {
+      "key": "apiBaseUrl",
+      "value": "http://localhost:3000",
+      "type": "default",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment",
+  "_postman_exported_at": "2026-04-21T00:00:00.000Z",
+  "_postman_exported_using": "Postman/11"
+}

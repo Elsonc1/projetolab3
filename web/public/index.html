@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ProjetoLab3 - CRUD Usuarios e Problemas</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero">
+        <h1>ProjetoLab3</h1>
+        <p>CRUD de usuarios e problemas matematicos com tentativa de resposta</p>
+      </header>
+
+      <section class="panel">
+        <h2>Usuarios</h2>
+        <form id="usuarioForm" class="grid-form">
+          <input type="hidden" id="usuarioId" />
+          <input id="nome" placeholder="Nome" required />
+          <input id="idade" type="number" placeholder="Idade" required />
+          <input id="cidade" placeholder="Cidade" required />
+          <button type="submit">Salvar Usuario</button>
+        </form>
+        <div class="toolbar">
+          <button id="reloadUsuarios" type="button">Atualizar Lista</button>
+        </div>
+        <div id="usuariosLista" class="list"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Problemas</h2>
+        <form id="problemaForm" class="grid-form">
+          <input type="hidden" id="problemaId" />
+          <input id="titulo" placeholder="Titulo" required />
+          <input id="descricao" placeholder="Descricao" required />
+          <input id="expressao" placeholder="Expressao (ex: 2 + 2 * 3)" required />
+          <input id="dificuldade" placeholder="Dificuldade" required />
+          <input id="categoria" placeholder="Categoria" required />
+          <input id="criadoPorUsuarioId" type="number" placeholder="ID do usuario criador" required />
+          <button type="submit">Salvar Problema</button>
+        </form>
+        <div class="toolbar">
+          <button id="reloadProblemas" type="button">Atualizar Lista</button>
+        </div>
+        <div id="problemasLista" class="list"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Tentar Resposta</h2>
+        <form id="tentativaForm" class="grid-form">
+          <input id="tentativaProblemaId" type="number" placeholder="ID do problema" required />
+          <input id="tentativaResposta" placeholder="Resposta informada" required />
+          <button type="submit">Validar Tentativa</button>
+        </form>
+        <pre id="resultado" class="resultado"></pre>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

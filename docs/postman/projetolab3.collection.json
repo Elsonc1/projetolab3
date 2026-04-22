@@ -1,0 +1,98 @@
+{
+  "info": {
+    "name": "ProjetoLab3 CRUD Collection",
+    "_postman_id": "6a8a95eb-4b61-4c8e-9eef-671f7dd71f56",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Usuarios - Criar",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 201\", function () {",
+              "  pm.response.to.have.status(201);",
+              "});",
+              "const data = pm.response.json();",
+              "pm.expect(data).to.have.property(\"id\");",
+              "pm.collectionVariables.set(\"usuarioId\", data.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{apiBaseUrl}}/usuarios",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nome\":\"Ana\",\"idade\":22,\"cidade\":\"Lages\"}"
+        }
+      }
+    },
+    {
+      "name": "Usuarios - Listar",
+      "request": { "method": "GET", "url": "{{apiBaseUrl}}/usuarios" }
+    },
+    {
+      "name": "Problemas - Criar",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 201\", function () {",
+              "  pm.response.to.have.status(201);",
+              "});",
+              "const data = pm.response.json();",
+              "pm.expect(data).to.have.property(\"id\");",
+              "pm.collectionVariables.set(\"problemaId\", data.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{apiBaseUrl}}/problemas",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"titulo\":\"Soma\",\"descricao\":\"2+2\",\"expressao\":\"2+2\",\"dificuldade\":\"facil\",\"categoria\":\"aritmetica\",\"criadoPorUsuarioId\":{{usuarioId}}}"
+        }
+      }
+    },
+    {
+      "name": "Problemas - Tentar",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "const data = pm.response.json();",
+              "pm.expect(data).to.have.property(\"correto\");"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{apiBaseUrl}}/problemas/{{problemaId}}/tentar",
+        "body": { "mode": "raw", "raw": "{\"resposta\":\"4\"}" }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "apiBaseUrl", "value": "http://localhost:3000" },
+    { "key": "usuarioId", "value": "" },
+    { "key": "problemaId", "value": "" }
+  ]
+}
